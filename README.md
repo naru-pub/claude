@@ -19,5 +19,5 @@ documents, the documents it reads and writes. Naru doesn't receive your
 conversations with Claude. See [Naru's privacy policy](https://naru.pub/privacy)
 and [Naru's MCP guide](https://naru.pub/docs/mcp).
 
-The ChatGPT version: https://github.com/naru-pub/plugin-chatgpt.
+The ChatGPT version: https://github.com/naru-pub/chatgpt.
 License: MIT, in [LICENSE.md](LICENSE.md).
