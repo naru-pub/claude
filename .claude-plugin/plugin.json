@@ -18,6 +18,7 @@
     "static site",
     "naru"
   ],
+  "privacyPolicyUrl": "https://naru.pub/privacy",
   "mcpServers": {
     "naru": {
       "type": "http",
