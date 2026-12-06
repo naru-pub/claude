@@ -9,7 +9,7 @@
     "url": "https://naru.pub"
   },
   "homepage": "https://naru.pub/docs/mcp",
-  "repository": "https://github.com/naru-pub/plugin-claude",
+  "repository": "https://github.com/naru-pub/claude",
   "license": "MIT",
   "keywords": [
     "website",
@@ -19,7 +19,7 @@
     "naru"
   ],
   "privacyPolicyUrl": "https://naru.pub/privacy",
-  "supportUrl": "https://github.com/naru-pub/plugin-claude/issues",
+  "supportUrl": "https://github.com/naru-pub/claude/issues",
   "termsOfServiceUrl": "https://naru.pub/policy",
   "mcpServers": {
     "naru": {
