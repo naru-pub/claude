@@ -18,9 +18,6 @@
     "static site",
     "naru"
   ],
-  "privacyPolicyUrl": "https://naru.pub/privacy",
-  "supportUrl": "https://github.com/naru-pub/claude/issues",
-  "termsOfServiceUrl": "https://naru.pub/policy",
   "mcpServers": {
     "naru": {
       "type": "http",
