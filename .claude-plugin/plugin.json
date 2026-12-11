@@ -1,14 +1,12 @@
 {
   "name": "naru",
   "displayName": "Naru",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Build and edit your Naru website from a conversation: change its pages and files, add images, and add a guestbook or blog backed by the site's database.",
   "author": {
-    "name": "Jihyeok Seo",
-    "url": "https://naru.pub"
+    "name": "Jihyeok Seo"
   },
   "homepage": "https://naru.pub/docs/mcp",
-  "repository": "https://github.com/naru-pub/claude",
   "license": "MIT",
   "keywords": [
     "website",

@@ -105,11 +105,14 @@ if (!admin)
   Otherwise the call fails with `CONFLICT`.
 - `set` doesn't merge fields. Pass `{ ...doc.data, title }` to change one.
 - `admin.batch([...])` applies up to 100 `set` and `delete` changes at once.
-- `admin.media.upload(file)` returns `{ url, name, contentType, size }`; save the
-  `url` in a document.
 - `admin.signOut()` signs out.
-- If the owner allows it, visitors who aren't signed in can upload too, with
-  `naru.media.upload(file)`.
+
+## Media
+
+`media.upload(file)` adds an image or other file to the site's media library.
+The owner calls it on `admin`, a member on their own session object, and, if the
+owner allows visitor uploads, anyone on `naru` itself. It returns the file's
+public address with its name, type and size; save the address in a document.
 
 Nothing needs setting up beforehand: the first sign-in asks the owner to
 approve the page and its collections.
@@ -126,14 +129,14 @@ if (!member) joinButton.onclick = () => naru.members.signIn();
 else await member.mutate("board:write", { title, body });
 ```
 
-- `member.id` is a number used only on this site, and stays the same. The site
-  never gets the member's Naru login or email.
-- `member.query()`, `member.mutate()`, `member.subscribe()`,
-  `member.media.upload(file)` and `member.signOut()`.
+- A member's `id` is a number used only on this site, and stays the same. The
+  site never gets the member's Naru login or email.
+- `member.query()`, `member.mutate()`, `member.subscribe()` and
+  `member.signOut()`.
 - A member waiting for approval or banned gets `ACCESS_DENIED`, with
   `error.details.membership` set to `"pending"` or `"banned"`.
-- Roles such as staff aren't stored by Naru. Keep them in a table, keyed by
-  `ctx.member.id`.
+- Roles such as staff aren't stored by Naru. Keep them in a table, keyed by the
+  member's `id`.
 
 ## Site code
 
@@ -156,8 +159,8 @@ CREATE TABLE posts (
 A mutation in `_naru/mutations/board.js` exports `write(ctx, { title })`. It
 stops with `ctx.fail("AUTH_REQUIRED", "로그인해 주세요.")` when `ctx.member` is
 empty, and otherwise inserts a row with the `ctx.sql` tagged template, passing
-`ctx.member.id`, `title` and `ctx.now` as the template's placeholders, never by
-joining strings. `get_sdk_reference` has this example written out.
+the member's `id`, `title` and the call's time (`now` on `ctx`) as the
+template's placeholders, never by joining strings. `get_sdk_reference` has this example written out.
 
 - Save these files with `write_file`. A failed migration rejects the whole release
   and changes nothing, and `write_file` says so.
@@ -173,7 +176,7 @@ joining strings. `get_sdk_reference` has this example written out.
   answers again when a mutation changes the tables it read. Call `.close()` on the
   result to stop. Collections can't be listened to.
 - Route files under `_naru/` let site code answer addresses itself,
-  for link previews, search engines and RSS. Most pages don't need them.
+  for previews when a page is shared, search engines and RSS. Most pages don't need them.
 - Site code has no network access or timers. Never put secrets in files under
   `_naru/`.
 
