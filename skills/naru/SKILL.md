@@ -1,22 +1,22 @@
 ---
 name: naru
-description: Work on a website hosted on Naru (a site at <name>.naru.pub or the owner's custom domain) through the Naru connector. Use when the user wants to see, create, edit, restyle, reorganize or add pages to their Naru site, or add a guestbook, comments, polls, sign-up forms, a blog or other saved data to it.
+description: Work on a website hosted on Naru (a site at its own Naru address or on the owner's custom domain) through the Naru connector. Use when the user wants to see, create, edit, restyle, reorganize or add pages to their Naru site, or add a guestbook, comments, polls, sign-up forms, a blog or other saved data to it.
 ---
 
 # Working on a Naru site
 
 Naru hosts personal websites. The Naru connector reaches one site: the one
 owned by the account the user connected. Every file is published as it is at
-`<site address>/<path>` the moment it is written. There is no build step or draft/staging copy for ordinary static files.
+`<site address>/<path>` the moment it is written. There is no build step or
+draft copy for ordinary static files.
 
 ## Before changing anything
 
 1. Call `get_site` for the site's address, its plan and its file limits.
 2. Call `list_files` to see what is there. Sites are often hand-made over
    years; follow the structure and style the owner already uses.
-3. Call `read_file` on every file you will change. `write_file` replaces the
-   whole file, so start from its current content and keep what the user didn't
-   ask to change.
+3. Call `read_file` on every file you will change, and keep what the user
+   didn't ask to change.
 
 If `write_file` isn't available, the connection was approved for reading only.
 Explain that changing the site needs the user to reconnect Naru and allow
@@ -24,14 +24,19 @@ editing.
 
 ## Making changes
 
-- Write complete files with `write_file`. Text goes as UTF-8; images, fonts and
-  audio go base64 with `encoding: "base64"`.
+- Change part of an existing page, stylesheet or script with `edit_file`, which
+  replaces only the text you give it. Use `write_file` for a new file or to
+  replace a whole one: text goes as UTF-8; images, fonts and audio as base64
+  with `encoding: "base64"`.
+- For an image or other file that is already public on the web, `import_file`
+  has Naru fetch it into the site, so its bytes don't pass through you. The
+  connector's own tool descriptions cover its other ways to add large files.
 - Link files to each other with relative paths (`./style.css`,
   `../images/cat.png`), since a site can live in a folder and on a custom domain.
 - `index.html` at the root is the home page, and a folder's `index.html` is
   that folder's page. The home page can't be deleted or moved.
 - Only the file types `get_site` lists can be written, each up to 10 MB.
-- Everything except `_naru/` is public. Never put passwords, API keys or private
+- Everything except `_naru/` is public. Never put passwords, keys or private
   notes in site files.
 - Before deleting a file or replacing one with different content, tell the user
   what will change. A deleted file can't be recovered, and moving a file breaks
@@ -44,10 +49,11 @@ editing.
 ## Saving data
 
 For anything visitors or the owner save (a guestbook, comments, likes, a
-sign-up list, a blog), use the Naru Data SDK 1.1.0 from the page itself. Call
-`get_sdk_reference` before writing that code: it has the current guides, in
-Korean, and the full API reference. `references/data-sdk.md` is a short summary
-of the same.
+sign-up list, a blog), use the Naru Data SDK from the page itself. Call
+`get_sdk_reference` before writing that code: it names the current SDK
+version and the exact address to import it from, and has the guides, in
+Korean, and the full API reference. Copy the import line from it; don't guess
+the address. `references/data-sdk.md` is a short summary of the same.
 
 - Always create the SDK with `createNaru({ site: "<name>" })`, using the name in
   the site's address, so pages also work on a custom domain.
@@ -56,12 +62,13 @@ of the same.
   with members' posts, points or a shop, use the site's own tables and code.
 - Declare collections with `configure_collections` rather than asking the owner
   to make them. New ones exist at once. Other changes to an existing collection
-  wait for the owner's approval at the address it returns, so tell the user.
+  wait for the owner's approval at the page it names, so tell the user.
 - Save site code with `write_file`: `_naru/migrations/*.sql`,
-  `_naru/queries/` and `_naru/mutations/`. Saving installs it, and `write_file`
+  `_naru/queries/` and `_naru/mutations/`. Saving applies it, and `write_file`
   says when it couldn't. No tool calls it, so give the user the page to try.
 - `list_collections` shows what exists. No tool here deletes a collection or its
-  documents as a whole; the owner does that at https://naru.pub/database.
+  documents as a whole; the owner does that on the database page of Naru's
+  dashboard.
 
 ## Database documents
 

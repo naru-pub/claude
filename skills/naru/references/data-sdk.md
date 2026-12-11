@@ -1,19 +1,21 @@
-# Naru Data SDK 1.1.0
+# Naru Data SDK
 
-Each Naru site has one database. Pages reach it from the browser with
-`naru.js`; there is nothing to install or build. This is a summary:
-`get_sdk_reference` has the full guides and API reference, also at
-https://naru.pub/docs/1.1.0/database and
-https://sdk.naru.pub/sdk/1.1.0/naru.d.ts.
+Each Naru site has one database. Pages reach it from the browser with the SDK's
+module, loaded by a script tag; the site needs no build step. This is a
+summary: `get_sdk_reference` names the current version and has the full guides
+and API reference.
 
 ## Load it
 
 ```html
 <script type="module">
-  import { createNaru } from "https://sdk.naru.pub/sdk/1.1.0/naru.js";
-  const naru = createNaru({ site: "<name>" }); // <name>.naru.pub's database
+  import { createNaru } from "<the module address get_sdk_reference gives>";
+  const naru = createNaru({ site: "<name>" }); // the database of site <name>
 </script>
 ```
+
+Take the import line from `get_sdk_reference` as it is; don't write the
+address from memory.
 
 Always pass `site`: without it, a page fails on a custom domain or opened from
 the owner's computer.
@@ -26,14 +28,14 @@ comments. The site's own SQLite tables are reached only through the site's code,
 which decides per caller: members' posts and comments, points, a shop. Neither
 can read the other, and a site can use both.
 
-## Declare collections in `_naru/collections.json`
+## Declare collections
 
 A collection holds documents; a document is an id and one JSON value.
 Collection names and document ids are 1–64 letters, digits, `_` or `-`.
 Declare every collection the pages use with `configure_collections`, which
-writes `_naru/collections.json`. Naru creates the missing ones at once. A
+saves the declaration under `_naru/`. Naru creates the missing ones at once. A
 change to an existing collection's access waits until the owner approves it on
-https://naru.pub/database, so tell the user when you change one.
+the database page of Naru's dashboard, so tell the user when you change one.
 
 ```json
 {
@@ -106,6 +108,8 @@ if (!admin)
 - `admin.media.upload(file)` returns `{ url, name, contentType, size }`; save the
   `url` in a document.
 - `admin.signOut()` signs out.
+- If the owner allows it, visitors who aren't signed in can upload too, with
+  `naru.media.upload(file)`.
 
 Nothing needs setting up beforehand: the first sign-in asks the owner to
 approve the page and its collections.
@@ -149,14 +153,11 @@ CREATE TABLE posts (
 );
 ```
 
-```js
-// _naru/mutations/board.js
-export async function write(ctx, { title }) {
-  if (!ctx.member) ctx.fail("AUTH_REQUIRED", "로그인해 주세요.");
-  await ctx.sql`INSERT INTO posts (author, title, created_at)
-    VALUES (${ctx.member.id}, ${title}, ${ctx.now})`;
-}
-```
+A mutation in `_naru/mutations/board.js` exports `write(ctx, { title })`. It
+stops with `ctx.fail("AUTH_REQUIRED", "로그인해 주세요.")` when `ctx.member` is
+empty, and otherwise inserts a row with the `ctx.sql` tagged template, passing
+`ctx.member.id`, `title` and `ctx.now` as the template's placeholders, never by
+joining strings. `get_sdk_reference` has this example written out.
 
 - Save these files with `write_file`. A failed migration rejects the whole release
   and changes nothing, and `write_file` says so.
@@ -171,7 +172,7 @@ export async function write(ctx, { title }) {
 - `naru.subscribe("path:name", args, onAnswer, { onError })` listens to a query and
   answers again when a mutation changes the tables it read. Call `.close()` on the
   result to stop. Collections can't be listened to.
-- `_naru/routes.json` and `_naru/routes.js` let site code answer addresses itself,
+- Route files under `_naru/` let site code answer addresses itself,
   for link previews, search engines and RSS. Most pages don't need them.
 - Site code has no network access or timers. Never put secrets in files under
   `_naru/`.

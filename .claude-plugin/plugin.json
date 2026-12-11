@@ -1,10 +1,9 @@
 {
   "name": "naru",
   "displayName": "Naru",
-  "version": "1.2.0",
-  "description": "Build and edit your Naru website (naru.pub) from a conversation: change its pages and files, add images, and add a guestbook or blog backed by the site's database.",
+  "version": "1.2.1",
+  "description": "Build and edit your Naru website from a conversation: change its pages and files, add images, and add a guestbook or blog backed by the site's database.",
   "author": {
-    "email": "ji@hyeok.org",
     "name": "Jihyeok Seo",
     "url": "https://naru.pub"
   },
