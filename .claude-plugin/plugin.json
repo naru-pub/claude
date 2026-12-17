@@ -1,7 +1,7 @@
 {
   "name": "naru",
   "displayName": "Naru",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Build and edit your Naru website from a conversation: change its pages and files, add images, and add a guestbook or blog backed by the site's database.",
   "author": {
     "name": "Jihyeok Seo"
