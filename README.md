@@ -9,7 +9,8 @@ comments, saved with the Naru Data SDK.
 The plugin adds the Naru connector and the `naru` skill. Connect Naru from the
 Connectors tab and choose read-only or editing access. Database documents,
 which can hold what your visitors wrote, are a separate permission that stays
-off unless you turn it on. The connector needs the Naru supporter plan.
+off unless you turn it on. Any Naru account can use the connector for its
+site's files; the site's database needs the Naru supporter plan.
 
 The plugin itself stores nothing and runs no code on your computer. Through
 the connector, Claude sends Naru the file paths and contents it reads and
